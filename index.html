@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7f4">
+    <meta name="description" content="A little New Year love note for Siddhant and Pratiksha.">
+    <title>Happy New Year, Siddhant &amp; Pratiksha</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+        color: #4a2634;
+        background: #fff7f4;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --rose: #c94f70;
+        --wine: #762f4c;
+        --gold: #dca95e;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 12% 18%, #ffe5e3 0, transparent 34rem),
+          radial-gradient(ellipse at 92% 82%, #fce8d4 0, transparent 30rem),
+          #fffaf8;
+      }
+
+      body::before,
+      body::after {
+        position: fixed;
+        z-index: -1;
+        color: #e8a3ad;
+        opacity: 0.2;
+        pointer-events: none;
+        content: "♥";
+      }
+
+      body::before {
+        top: 11%;
+        left: 6%;
+        font-size: clamp(2rem, 6vw, 5rem);
+        transform: rotate(-18deg);
+      }
+
+      body::after {
+        right: 7%;
+        bottom: 12%;
+        font-size: clamp(3rem, 8vw, 7rem);
+        transform: rotate(17deg);
+      }
+
+      main { display: grid; min-height: 100vh; place-items: center; padding: 3rem 1.25rem; }
+
+      .love-note {
+        position: relative;
+        width: min(100%, 760px);
+        padding: clamp(2rem, 7vw, 4.5rem);
+        overflow: hidden;
+        border: 1px solid rgb(201 79 112 / 16%);
+        border-radius: 2rem;
+        background: rgb(255 255 255 / 82%);
+        box-shadow: 0 28px 80px rgb(118 47 76 / 12%);
+        text-align: center;
+        animation: arrive 900ms ease-out both;
+      }
+
+      .love-note::before {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 7px;
+        background: linear-gradient(90deg, #eabf70, #d96d83, #eabf70);
+        content: "";
+      }
+
+      .eyebrow {
+        margin: 0 0 1.4rem;
+        color: var(--rose);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .couple {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.5rem, 3vw, 1.3rem);
+        margin: 0;
+        color: var(--wine);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 8vw, 4.5rem);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+      }
+
+      .couple-heart {
+        color: var(--rose);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 0.54em;
+        animation: heartbeat 1.7s ease-in-out infinite;
+      }
+
+      .year-transition {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin: 2rem 0 1.2rem;
+        color: #9a7180;
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+      }
+
+      .year-transition strong { color: var(--rose); font-size: clamp(1.6rem, 5vw, 2.5rem); letter-spacing: 0.02em; }
+
+      h1 {
+        margin: 0;
+        color: var(--wine);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 7vw, 3.7rem);
+        font-weight: 500;
+        line-height: 1.1;
+      }
+
+      .message {
+        max-width: 550px;
+        margin: 1.5rem auto 0;
+        color: #765562;
+        font-size: clamp(1rem, 2.4vw, 1.12rem);
+        line-height: 1.85;
+      }
+
+      .divider { display: flex; align-items: center; gap: 1rem; margin: 2.2rem 0 1.7rem; color: var(--gold); font-size: 1rem; }
+      .divider::before, .divider::after { height: 1px; flex: 1; background: #f0d9d4; content: ""; }
+      .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+
+      .promises li {
+        padding: 1rem 0.7rem;
+        border: 1px solid #f4e4e1;
+        border-radius: 1rem;
+        background: #fffaf9;
+        color: #805968;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .promises span { display: block; margin-bottom: 0.35rem; font-size: 1.35rem; }
+
+      .heart-button {
+        margin-top: 2rem;
+        padding: 0.95rem 1.7rem;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #d9637c, #b63f65);
+        box-shadow: 0 10px 24px rgb(201 79 112 / 25%);
+        color: white;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .heart-button:hover { box-shadow: 0 14px 28px rgb(201 79 112 / 32%); transform: translateY(-2px); }
+      .heart-button:focus-visible { outline: 3px solid #eabf70; outline-offset: 4px; }
+      .signature { margin: 1.3rem 0 0; color: #aa8792; font-size: 0.82rem; }
+      @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes heartbeat { 50% { transform: scale(1.18); } }
+
+      @media (max-width: 520px) {
+        main { padding: 1.2rem 0.8rem; }
+        .love-note { border-radius: 1.4rem; }
+        .promises { grid-template-columns: 1fr; gap: 0.55rem; }
+        .promises li { display: flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.7rem; }
+        .promises span { margin: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="love-note" aria-labelledby="greeting">
+        <p class="eyebrow">A little note for my favourite person</p>
+        <p class="couple">
+          <span>Siddhant</span>
+          <span class="couple-heart" aria-label="and">♥</span>
+          <span>Pratiksha</span>
+        </p>
+        <div class="year-transition" aria-label="A new year begins">
+          <span>GOODBYE</span>
+          <span>2026</span>
+          <span aria-hidden="true">→</span>
+          <strong>2027</strong>
+        </div>
+        <h1 id="greeting">Happy New Year! 🥂</h1>
+        <p class="message">
+          Naya saal, naye sapne — par meri sabse pyaari wish wahi hai:
+          har saal tumhara haath mere haath mein rahe. Pratiksha, tum meri
+          har khushi ki wajah ho. Chalo 2027 ko pyaar, hasi aur khoobsurat
+          yaadon se bhar dein. I love you, always! 💕
+        </p>
+        <div class="divider" aria-hidden="true">♥</div>
+        <section aria-labelledby="promises-heading">
+          <p class="eyebrow" id="promises-heading">My promises to you</p>
+          <ul class="promises">
+            <li><span aria-hidden="true">😊</span> Har din tumhe hasaunga</li>
+            <li><span aria-hidden="true">🤝</span> Har mod par saath nibhaunga</li>
+            <li><span aria-hidden="true">💖</span> Har saal tumhe aur pyaar karunga</li>
+          </ul>
+        </section>
+        <button class="heart-button" id="love-button" type="button">A little surprise for you 💌</button>
+        <p class="signature">Made with all my love, just for you ✨</p>
+      </article>
+    </main>
+    <script>
+      document.getElementById("love-button").addEventListener("click", () => {
+        window.alert("Surprise! Tum meri favourite person ho — aaj, kal, aur hamesha. I love you, Pratiksha! 💖");
+      });
+    </script>
+  </body>
+</html>
